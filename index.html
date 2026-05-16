@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Job Application Manager</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Aimi Misman</p>
+        <h1>Job Application Manager</h1>
+        <p class="hero-text">
+          Add job applications, generate tailored email drafts, review and edit the draft in this frontend,
+          approve it, then send individually or in bulk.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <button id="refreshBtn" type="button" class="secondary-btn">Refresh Data</button>
+        <button id="sendBulkBtn" type="button" class="danger-btn">Send All Approved</button>
+      </div>
+    </section>
+
+    <div id="messageBox" class="message-box hidden"></div>
+
+    <section class="grid two-columns">
+      <form id="applicationForm" class="card">
+        <h2>Add Job Application</h2>
+
+        <label>Company Name *</label>
+        <input id="companyName" required placeholder="Example: ABC Technology Sdn Bhd" />
+
+        <label>Job Title *</label>
+        <input id="jobTitle" required placeholder="Example: Technical Project Manager" />
+
+        <label>PIC Name</label>
+        <input id="picName" placeholder="Example: Sarah" />
+
+        <label>PIC Email *</label>
+        <input id="picEmail" type="email" required placeholder="hr@example.com" />
+
+        <label>CV Option *</label>
+        <select id="cvSelect" required>
+          <option value="">Loading CVs...</option>
+        </select>
+
+        <label>Relevant Notes</label>
+        <textarea
+          id="relevantNotes"
+          rows="5"
+          placeholder="Example: The role needs someone who can manage software delivery, QA coordination, stakeholder updates, release planning, and technical communication."
+        ></textarea>
+
+        <button type="submit">Add Application</button>
+      </form>
+
+      <form id="cvForm" class="card">
+        <h2>Add CV Option</h2>
+
+        <label>CV Name *</label>
+        <input id="newCvName" required placeholder="Example: Aimi - QA Manager CV" />
+
+        <label>CV Google Drive URL *</label>
+        <input id="newCvUrl" type="url" required placeholder="https://drive.google.com/file/d/..." />
+
+        <label>Notes</label>
+        <textarea
+          id="newCvNotes"
+          rows="4"
+          placeholder="Example: Best for QA Manager, QA Engineer, Test Lead roles."
+        ></textarea>
+
+        <label class="checkbox-row">
+          <input id="newCvDefault" type="checkbox" />
+          Set as default CV
+        </label>
+
+        <button type="submit">Add CV</button>
+
+        <div class="mini-panel">
+          <h3>Current CVs</h3>
+          <div id="cvList" class="cv-list">
+            Loading CVs...
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Applications</h2>
+          <p class="helper">
+            Click Generate, then Review/Edit. You do not need to edit the Google Sheet manually.
+          </p>
+        </div>
+
+        <input id="searchInput" class="search-input" placeholder="Search company, role, status..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Email</th>
+              <th>CV</th>
+              <th>Status</th>
+              <th>Draft</th>
+              <th>Review</th>
+              <th>Send</th>
+            </tr>
+          </thead>
+
+          <tbody id="applicationsTable">
+            <tr>
+              <td colspan="9">Loading applications...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="draftModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow dark">Draft Review</p>
+          <h2 id="modalTitle">Review Email Draft</h2>
+        </div>
+
+        <button id="closeModalBtn" type="button" class="secondary-btn">Close</button>
+      </div>
+
+      <div class="draft-meta">
+        <div>
+          <strong>To:</strong>
+          <span id="modalRecipient">-</span>
+        </div>
+        <div>
+          <strong>CV:</strong>
+          <span id="modalCv">-</span>
+        </div>
+      </div>
+
+      <label>Email Subject</label>
+      <input id="draftSubject" />
+
+      <label>Email Body</label>
+      <textarea id="draftBody" rows="18"></textarea>
+
+      <div class="modal-actions">
+        <button id="saveDraftBtn" type="button" class="secondary-btn">Save Draft</button>
+        <button id="approveDraftBtn" type="button">Approve Draft</button>
+        <button id="sendFromModalBtn" type="button" class="danger-btn">Send Approved Email</button>
+      </div>
+
+      <p class="helper">
+        Flow: save edited draft → approve draft → send email. Sending only works after approval.
+      </p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
